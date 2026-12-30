@@ -1,0 +1,58 @@
+erDiagram
+    nguoi_dung ||--o{ lich_dat_phong : "đặt"
+    nguoi_dung ||--o{ bao_hong : "báo"
+    phong ||--o{ lich_dat_phong : "có lịch"
+    phong ||--o{ thiet_bi : "chứa"
+    loai_thiet_bi ||--o{ thiet_bi : "phân loại"
+    thiet_bi ||--o{ bao_hong : "bị báo hỏng"
+
+    nguoi_dung {
+        int id PK
+        varchar ten_dang_nhap UK
+        varchar mat_khau_hash
+        varchar ho_ten
+        varchar email UK
+        varchar ma_so UK
+        enum vai_tro
+        datetime ngay_tao
+    }
+    phong {
+        int id PK
+        varchar ma_phong UK
+        varchar ten_phong
+        smallint suc_chua
+        varchar mo_ta
+        enum trang_thai
+    }
+    loai_thiet_bi {
+        int id PK
+        varchar ten_loai UK
+    }
+    thiet_bi {
+        int id PK
+        varchar ma_thiet_bi UK
+        varchar ten_thiet_bi
+        int loai_id FK
+        int phong_id FK
+        enum tinh_trang
+    }
+    lich_dat_phong {
+        int id PK
+        int phong_id FK
+        int nguoi_dung_id FK
+        date ngay
+        enum ca
+        varchar muc_dich
+        enum trang_thai
+        datetime ngay_tao
+    }
+    bao_hong {
+        int id PK
+        int thiet_bi_id FK
+        int nguoi_bao_id FK
+        enum muc_do
+        varchar mo_ta
+        enum trang_thai
+        datetime ngay_bao
+        datetime ngay_xong
+    }
